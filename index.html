@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>প্রতিদিনের প্রত্যাশা | Daily Expectations News</title>
+<meta name="description" content="বাংলাদেশ ও প্রবাসী বাঙালিদের জন্য প্রতিদিনের খবর, আবহাওয়া, খেলা, চাকরি ও প্রবাস আপডেট।">
+<link rel="icon" href="logo.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:#f6f6f6;color:#111}
+header{background:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;border-bottom:3px solid #c8102e}
+header img{width:64px;height:64px;border-radius:50%}header h1{margin:0;color:#c8102e;font-size:30px}header p{margin:2px 0;color:#555}
+nav{background:#c8102e;padding:10px 16px;display:flex;gap:14px;flex-wrap:wrap}nav a,nav button{color:#fff;text-decoration:none;background:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+main{max-width:1100px;margin:auto;padding:18px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 4px #0002}.cat{color:#c8102e;font-weight:700}.card h2{font-size:20px;line-height:1.4}.card a{color:#c8102e}
+.links{background:#fff;border-radius:10px;padding:16px;margin:18px 0}.links a{display:inline-block;margin:6px;padding:8px 12px;background:#c8102e;color:#fff;border-radius:20px;text-decoration:none}
+footer{background:#111;color:#fff;text-align:center;padding:20px;margin-top:24px}
+</style></head><body>
+<header><img src="logo.png" alt="প্রতিদিনের প্রত্যাশা লোগো"><div><h1>প্রতিদিনের প্রত্যাশা</h1><p>Daily Expectations News — দেশে কিংবা প্রবাসে, প্রতিদিনের খবর আপনার কাছে</p></div></header>
+<nav id="cats"></nav>
+<main>
+<section class="links"><h2>আমাদের সব সাইট</h2>
+<a href="https://dailyexpectationsnews.blogspot.com/">📰 আমাদের ব্লগ</a>
+<a href="https://www.facebook.com/dailyexpectations0704">Facebook</a>
+<a href="https://www.youtube.com/@DailyExpectations0704">YouTube</a>
+<a href="https://www.tiktok.com/@dailyexpectations0704">TikTok</a>
+<a href="https://x.com/dailyexpectaton">X</a>
+<a href="https://pin.it/4cSxE8qaJ">Pinterest</a></section>
+<h2>সর্বশেষ খবর</h2><div class="grid" id="posts"></div>
+</main><footer>💙 Daily Expectations — প্রতিদিনের প্রত্যাশা</footer>
+<script>
+const P=[
+["স্বাস্থ্য","আজ সারা দেশে ভিটামিন ‘এ’ প্লাস ক্যাম্পেইন, ক্যাপসুল পাবে ২ কোটি ২৭ লাখ শিশু","জাতীয় ভিটামিন ‘এ’ প্লাস ক্যাম্পেইনের দ্বিতীয় রাউন্ডে ৬ থেকে ৫৯ মাস বয়সী শিশুদের বিনামূল্যে ক্যাপসুল খাওয়ানো হচ্ছে।","প্রথম আলো / বাংলাদেশ প্রতিদিন","https://www.prothomalo.com/bangladesh/6h5zjvl2ki"],
+["জাতীয়","মাশরাফি ও তাঁর বাবার ১০ দিনের রিমান্ড আবেদন, শুনানি আজ","ক্যান্টনমেন্ট থানার মামলায় মাশরাফি বিন মোর্ত্তজা ও তাঁর বাবার ১০ দিনের রিমান্ড আবেদন করেছে ডিবি।","জাগো নিউজ২৪ / বিডিনিউজ২৪","https://www.jagonews24.com/law-courts/news/1195160"],
+["রাজনীতি","বেনাপোল সীমান্ত থেকে ফিরে গেলেন শেখ হাসিনা, দেশজুড়ে উত্তেজনা","বেনাপোল সীমান্ত দিয়ে দেশে প্রবেশের চেষ্টা করে ফিরে যেতে হয়েছে শেখ হাসিনাকে—এমন খবর এসেছে গণমাধ্যমে।","ঢাকা পোস্ট","https://www.dhakapost.com/"],
+["অর্থনীতি","আন্তঃব্যাংকে প্রথমবার ডলারের দাম ১২৫ টাকা ছাড়াল","আন্তঃব্যাংক মুদ্রাবাজারে প্রতি ডলারের গড় দাম ১২৫ টাকা ৩৭ পয়সা; খোলাবাজারে ১৩১ টাকার ওপরে।","প্রথম আলো / টিবিএস","https://www.prothomalo.com/amp/story/business/bank/0qr82wmzl5"],
+["সারাদেশ","শাটডাউনের প্রথম দিন: গোপালগঞ্জ-মাদারীপুরে মহাসড়ক অবরোধ","গোপালগঞ্জে মহাসড়কে অবরোধ এবং মাদারীপুরে যান চলাচল বন্ধের খবর পাওয়া গেছে।","টেলিগ্রাফ বাংলাদেশ","https://telegraphbangladesh.com/live/awami-league-shutdown-29-december-2026/"],
+["আন্তর্জাতিক","কিউবায় মার্কিন হামলা, সম্পর্ক ছিন্ন করল হাভানা; গাজায় নিহত ৭৫ হাজার","হাভানায় মার্কিন হামলার পর যুক্তরাষ্ট্রের সঙ্গে সম্পর্ক ছিন্ন করেছে কিউবা।","দ্য স্ট্রেইটস টাইমস","https://www.straitstimes.com/world/while-you-were-sleeping-5-stories-you-might-have-missed-dec-29-2026"],
+["খেলা","আকবরের অপরাজিত ৯৫, তবু ৬ রানে হারল ফরচুন","আকবর আলীর অপরাজিত ৯৫ রানেও ১৭৮ রানে থামে ফরচুন।","টেলিগ্রাফ বাংলাদেশ","https://telegraphbangladesh.com/29/12/2026/sports/14448/"],
+["বিনোদন","ঢাকায় সিনেমাকিং চলচ্চিত্র উৎসব: ৫৩ দেশের ২২৬ সিনেমা","গুলশান-২-এ চলছে সপ্তম সিনেমাকিং আন্তর্জাতিক চলচ্চিত্র উৎসব।","দৈনিক ভোরের দর্পণ","https://bhorerdarpan.com/archives/202099"],
+["শিক্ষা","পৌনে ৬৩ লাখ শিক্ষার্থী পাচ্ছে ১,১৪৯ কোটি টাকার উপবৃত্তি","মোবাইল ও অনলাইন ব্যাংকিংয়ে টাকা পৌঁছাবে শিক্ষার্থীদের অ্যাকাউন্টে।","বাসস / দ্য ডেইলি ক্যাম্পাস","https://thedailycampus.com/government/289620"],
+["প্রবাস","ডিসেম্বরে রেমিট্যান্সে ছন্দপতন, তবু অর্থবছরের হিসাবে প্রবৃদ্ধি","ডিসেম্বরের প্রথম ২৬ দিনে প্রবাসীরা পাঠিয়েছেন ২০২ কোটি ১০ লাখ ডলার।","বাংলাদেশ ব্যাংক তথ্য","https://www.julypath.com/2026/12/december-remittance-falls-24-percent.html"],
+["আবহাওয়া","তাপমাত্রা বাড়লেও বৃহস্পতিবার থেকে মৃদু শৈত্যপ্রবাহের আভাস","সপ্তাহের শেষ দিকে দেশের কোথাও কোথাও মৃদু শৈত্যপ্রবাহ বয়ে যেতে পারে।","Daily Expectations ব্লগ","https://dailyexpectationsnews.blogspot.com/2026/12/blog-post.html"],
+["চাকরি","৫২তম বিশেষ বিসিএসে ৭০০ কর্মকর্তা নিয়োগ, আবেদন শুরু ১০ জানুয়ারি","প্রশাসন ও পুলিশ ক্যাডারে ৭০০ কর্মকর্তা নিয়োগে বিশেষ বিসিএস।","প্রথম আলো","https://www.prothomalo.com/chakri/chakri-news/8qeio9p6uk"],
+["জীবনযাপন","শীতে ঢাকার বাতাস খুবই অস্বাস্থ্যকর: মাস্ক পরুন","ঢাকায় বাতাসের মান সূচক ২২৮—খুবই অস্বাস্থ্যকর।","weather.com তথ্য","https://weather.com/dhaka-division/city/dhaka/hourbyhour"],
+["মতামত","স্বাগতম Daily Expectations News-এ | প্রতিদিনের প্রত্যাশা","দেশে কিংবা প্রবাসে—প্রতিদিনের খবর পেতে আমাদের সঙ্গেই থাকুন।","Daily Expectations ব্লগ","https://dailyexpectationsnews.blogspot.com/2026/12/daily-expectations-news.html"],
+["ভিডিও","প্রতিদিন রাত ৮টায় নিউজ ভিডিও আমাদের YouTube চ্যানেলে","দিনের গুরুত্বপূর্ণ খবর ভিডিওতে দেখতে চ্যানেলটি সাবস্ক্রাইব করুন।","Daily Expectations YouTube","https://www.youtube.com/@DailyExpectations0704"],
+["ছবি","ছবিতে আজকের খবর: ভিটামিন ‘এ’ ক্যাম্পেইন থেকে বিসিএস","আজকের প্রধান খবরগুলোর ছবি একসঙ্গে।","প্রতিদিনের প্রত্যাশা ডেস্ক","https://dailyexpectationsnews.blogspot.com/"]];
+const cats=["সব",...new Set(P.map(p=>p[0]))];
+const nav=document.getElementById('cats'),box=document.getElementById('posts');
+function show(c){box.innerHTML=P.filter(p=>c==="সব"||p[0]===c).map(p=>`<article class="card"><div class="cat">${p[0]}</div><h2>${p[1]}</h2><p>${p[2]}</p><p>সূত্র: ${p[3]}</p><a href="${p[4]}" target="_blank" rel="noopener">বিস্তারিত পড়ুন</a></article>`).join('')}
+nav.innerHTML=cats.map(c=>`<button onclick="show('${c}')">${c}</button>`).join('');show("সব");
+</script></body></html>
