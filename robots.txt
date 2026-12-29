@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://expectationseveryday0704-bot.github.io/daily-expectations-news-website/sitemap.xml
